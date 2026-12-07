@@ -29,6 +29,9 @@ func (c *fakeCC) Box() string                                               { re
 func (c *fakeCC) Instance() string                                          { return "" }
 func (c *fakeCC) Distros() []string                                         { return nil }
 func (c *fakeCC) AddBackground(int)                                         {}
+func (c *fakeCC) InvokeProvider(context.Context, string, string, string, []byte, []byte) ([]byte, error) {
+	return nil, nil
+}
 
 // TestExamplerunverbVerb: echoes the marker + the live run mode read off the CheckContext
 // (proving the verb reaches engine state an out-of-process Invoke could not). Relocated
