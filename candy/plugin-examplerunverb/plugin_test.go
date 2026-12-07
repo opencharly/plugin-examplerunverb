@@ -45,3 +45,7 @@ func TestExamplerunverbVerb(t *testing.T) {
 		t.Fatalf("message %q missing marker or live mode (proves it read the live CheckContext)", res.Message)
 	}
 }
+
+func (c *fakeCC) InvokeProvider(context.Context, string, string, string, []byte, []byte) ([]byte, error) {
+	return nil, nil
+}
